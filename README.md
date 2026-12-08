@@ -1,10 +1,7 @@
-# skarrmann's ZMK Configuration
+# Morizon ZMK Configuration
 
-This repository provides ZMK shields and default keymaps for the following keyboards:
+This repository provides ZMK shields and default keymaps for the [Morizon](https://github.com/skarrmann/morizon) keyboard.
 
-* [Horizon](https://github.com/skarrmann/horizon)
-* [Morizon](https://github.com/skarrmann/morizon)
-* [Fract](https://github.com/skarrmann/fract)
-* [Tackle](https://github.com/skarrmann/tackle)
+Forked from [skarrmann's ZMK Configuration](https://github.com/skarrmann/zmk-config), which also contains configurations for the Horizon, Fract, and Tackle keyboards.
 
-All keyboard definitions support [ZMK Studio](https://zmk.studio/). Refer to the keymap to locate the `&studio_unlock` key.
+The keyboard definition supports [ZMK Studio](https://zmk.studio/). Refer to the keymap to locate the `&studio_unlock` key.
