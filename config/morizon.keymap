@@ -21,6 +21,24 @@
             bindings = <&kp SEMI>, <&kp AT>;
             mods = <(MOD_LSFT | MOD_RSFT)>;
         };
+        space_tab: space_tab {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+
+            bindings = <&kp SPACE>, <&kp TAB>;
+
+            mods = <(
+                MOD_LCTL | MOD_RCTL |
+                MOD_LALT | MOD_RALT |
+                MOD_LGUI | MOD_RGUI
+            )>;
+
+            keep-mods = <(
+                MOD_LCTL | MOD_RCTL |
+                MOD_LALT | MOD_RALT |
+                MOD_LGUI | MOD_RGUI
+            )>;
+        };
     };
 
     combos {
@@ -84,16 +102,16 @@
 &kp GRAVE     &kp Q         &kp W        &kp F         &kp P         &kp B                                   &none     &kp J         &kp L         &kp U         &kp Y         &semi_at
 &sqt_excl     &kp A         &kp R        &lt 1 S       &lt 2 T       &kp G          &kp LS(N6)  &kp LS(N7)   &none     &kp H         &kp N         &kp E         &kp I         &kp LS(SQT)
 &none         &kp FSLH      &kp X        &kp C         &kp D         &kp V          &none       &kp LS(N8)   &none     &kp K         &kp M         &kp Z         &kp BSLH      &none
-&none         &none         &none        &none         &kp SPACE     &lt 3 LS(SEMI) &none       &none        &none     &none         &mt LSHIFT BSPC &none       &none         &none
+&none         &none         &none        &none         &space_tab    &lt 3 LS(SEMI) &none       &none        &none     &none         &mt LSHIFT BSPC &none       &none         &none
             >;
         };
 
         nav_layer {
             bindings = <
 &trans        &trans        &trans       &trans        &trans        &trans                                 &trans    &trans        &trans       &trans       &trans       &trans
-&trans        &trans        &kp UNDER    &trans        &kp PLUS      &trans                                 &trans    &kp LS(DOT)   &kp LS(N0)   &kp RBKT     &kp RBRC     &trans
-&trans        &trans        &kp MINUS    &none         &kp EQUAL     &trans        &trans     &trans        &trans    &kp LEFT      &kp DOWN     &kp UP       &kp RIGHT    &trans
-&trans        &trans        &trans       &trans        &trans        &trans        &trans     &trans        &trans    &kp LS(COMMA) &kp LS(N9)   &kp LBKT     &kp LBRC     &trans
+&trans        &trans        &kp LG(W)    &trans        &trans        &trans                                 &trans    &kp LS(DOT)   &kp LS(N0)   &kp RBKT     &kp RBRC     &trans
+&trans        &kp DELETE    &kp RALT     &kp RETURN    &none         &trans        &trans     &trans        &trans    &kp LEFT      &kp DOWN     &kp UP       &kp RIGHT    &trans
+&trans        &trans        &kp LG(X)    &trans        &trans        &trans        &trans     &trans        &trans    &kp LS(COMMA) &kp LS(N9)   &kp LBKT     &kp LBRC     &trans
 &trans        &trans        &trans       &trans        &trans        &trans        &trans     &trans        &trans    &trans        &trans       &trans       &trans       &trans
             >;
         };
@@ -101,8 +119,8 @@
         num_layer {
             bindings = <
 &trans        &trans        &trans       &trans        &trans        &trans                                 &trans    &trans        &trans        &trans        &trans       &trans
-&trans        &trans        &trans       &trans        &trans        &trans                                 &trans    &trans        &kp N1        &kp N2        &kp N6       &trans
-&trans        &trans        &trans       &trans        &trans        &trans        &trans     &trans        &trans    &trans        &kp N4        &kp N5        &kp N3       &trans
+&trans        &trans        &kp UNDER    &trans        &kp PLUS      &trans                                 &trans    &trans        &kp N1        &kp N2        &kp N6       &trans
+&trans        &trans        &kp MINUS    &none         &kp EQUAL     &trans        &trans     &trans        &trans    &trans        &kp N4        &kp N5        &kp N3       &trans
 &trans        &trans        &trans       &trans        &trans        &trans        &trans     &trans        &trans    &trans        &kp N7        &kp N8        &kp N9       &trans
 &trans        &trans        &trans       &trans        &trans        &trans        &trans     &trans        &trans    &trans        &kp N0        &trans        &trans       &trans
             >;
@@ -117,10 +135,6 @@
 &trans        &trans        &trans       &trans        &trans        &none         &trans     &trans        &trans    &trans        &kp F10      &trans       &trans       &trans
             >;
         };
-
-
-
-
 
 
     };
